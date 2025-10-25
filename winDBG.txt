@@ -1,0 +1,418 @@
+
+cmd -> explanation
+
+~  -> to list threads
+
+k  -> call stack
+
+r rcx  -> to show the value in register rcx
+
+db address - display bytes
+
+du address - display Unicode 
+
+du @rcx -
+
+bl -> breakpoint list
+
+bp nameor address -> breakpoint
+
+g -> go 
+
+u -> unassembled
+
+p -> step over (run instruction)
+
+lm - list modules
+
+dt ntdll!_peb  -> structure of peb
+
+
+at kernel level
+--------------
+!process 0 0 -> to list process
+
+
+
+
+
+
+t → Steps INTO SomeInternalFunction
+
+p → Steps OVER SomeInternalFunction (completes it)
+
+gu → Returns from CreateFileA entirely
+
+
+u @$ip L50  -> This shows the next 50 instructions
+
+
+bp KERNELBASE!CreateFileInternal -> breakpoint at createFileInternal
+
+
+u @$ip L150 -- > to list next 150 instructions
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+u @$ip L150
+KERNELBASE!CreateFileInternal:
+00007ff9`6579ca64 48895c2420      mov     qword ptr [rsp+20h],rbx
+00007ff9`6579ca69 55              push    rbp
+00007ff9`6579ca6a 56              push    rsi
+00007ff9`6579ca6b 57              push    rdi
+00007ff9`6579ca6c 4154            push    r12
+00007ff9`6579ca6e 4155            push    r13
+00007ff9`6579ca70 4156            push    r14
+00007ff9`6579ca72 4157            push    r15
+00007ff9`6579ca74 488d6c24c0      lea     rbp,[rsp-40h]
+00007ff9`6579ca79 4881ec40010000  sub     rsp,140h
+00007ff9`6579ca80 488b0549f63500  mov     rax,qword ptr [KERNELBASE!_security_cookie (00007ff9`65afc0d0)]
+00007ff9`6579ca87 4833c4          xor     rax,rsp
+00007ff9`6579ca8a 48894538        mov     qword ptr [rbp+38h],rax
+00007ff9`6579ca8e 488b9da0000000  mov     rbx,qword ptr [rbp+0A0h]
+00007ff9`6579ca95 33c0            xor     eax,eax
+00007ff9`6579ca97 0f57c0          xorps   xmm0,xmm0
+00007ff9`6579ca9a 48894518        mov     qword ptr [rbp+18h],rax
+00007ff9`6579ca9e 894520          mov     dword ptr [rbp+20h],eax
+00007ff9`6579caa1 0f57c9          xorps   xmm1,xmm1
+00007ff9`6579caa4 48894528        mov     qword ptr [rbp+28h],rax
+00007ff9`6579caa8 894530          mov     dword ptr [rbp+30h],eax
+00007ff9`6579caab 4883c8ff        or      rax,0FFFFFFFFFFFFFFFFh
+00007ff9`6579caaf 48894d98        mov     qword ptr [rbp-68h],rcx
+00007ff9`6579cab3 33c9            xor     ecx,ecx
+00007ff9`6579cab5 44894c2478      mov     dword ptr [rsp+78h],r9d
+00007ff9`6579caba 44894590        mov     dword ptr [rbp-70h],r8d
+00007ff9`6579cabe 89542468        mov     dword ptr [rsp+68h],edx
+00007ff9`6579cac2 894c2460        mov     dword ptr [rsp+60h],ecx
+00007ff9`6579cac6 48894dc8        mov     qword ptr [rbp-38h],rcx
+00007ff9`6579caca 894db0          mov     dword ptr [rbp-50h],ecx
+00007ff9`6579cacd 894d80          mov     dword ptr [rbp-80h],ecx
+00007ff9`6579cad0 4889442470      mov     qword ptr [rsp+70h],rax
+00007ff9`6579cad5 488945d0        mov     qword ptr [rbp-30h],rax
+00007ff9`6579cad9 0f1145f8        movups  xmmword ptr [rbp-8],xmm0
+00007ff9`6579cadd 0f114508        movups  xmmword ptr [rbp+8],xmm0
+00007ff9`6579cae1 0f1145b8        movups  xmmword ptr [rbp-48h],xmm0
+00007ff9`6579cae5 0f114da0        movups  xmmword ptr [rbp-60h],xmm1
+00007ff9`6579cae9 0f1145d8        movups  xmmword ptr [rbp-28h],xmm0
+00007ff9`6579caed 0f1145e8        movups  xmmword ptr [rbp-18h],xmm0
+00007ff9`6579caf1 4885db          test    rbx,rbx
+00007ff9`6579caf4 0f853d060000    jne     KERNELBASE!CreateFileInternal+0x6d3 (00007ff9`6579d137)
+00007ff9`6579cafa 8bf9            mov     edi,ecx
+00007ff9`6579cafc 8bf1            mov     esi,ecx
+00007ff9`6579cafe 448bf1          mov     r14d,ecx
+00007ff9`6579cb01 f685a800000003  test    byte ptr [rbp+0A8h],3
+00007ff9`6579cb08 b801000000      mov     eax,1
+00007ff9`6579cb0d 0f8438060000    je      KERNELBASE!CreateFileInternal+0x6e7 (00007ff9`6579d14b)
+00007ff9`6579cb13 448ae1          mov     r12b,cl
+00007ff9`6579cb16 e871320e00      call    KERNELBASE!Feature_Servicing_CD_PathRedirectionAPI_2503__private_IsEnabledDeviceUsageNoInline (00007ff9`6587fd8c)
+00007ff9`6579cb1b 8b542468        mov     edx,dword ptr [rsp+68h]
+00007ff9`6579cb1f 85c0            test    eax,eax
+00007ff9`6579cb21 7409            je      KERNELBASE!CreateFileInternal+0xc8 (00007ff9`6579cb2c)
+00007ff9`6579cb23 4584e4          test    r12b,r12b
+00007ff9`6579cb26 0f852e060000    jne     KERNELBASE!CreateFileInternal+0x6f6 (00007ff9`6579d15a)
+00007ff9`6579cb2c 448b7c2478      mov     r15d,dword ptr [rsp+78h]
+00007ff9`6579cb31 418bc7          mov     eax,r15d
+00007ff9`6579cb34 83e801          sub     eax,1
+00007ff9`6579cb37 0f8596030000    jne     KERNELBASE!CreateFileInternal+0x46f (00007ff9`6579ced3)
+00007ff9`6579cb3d c744246402000000 mov     dword ptr [rsp+64h],2
+00007ff9`6579cb45 4c8b6d98        mov     r13,qword ptr [rbp-68h]
+00007ff9`6579cb49 488d4db8        lea     rcx,[rbp-48h]
+00007ff9`6579cb4d 498bd5          mov     rdx,r13
+00007ff9`6579cb50 48ff1579732500  call    qword ptr [KERNELBASE!_imp_RtlInitUnicodeStringEx (00007ff9`659f3ed0)]
+00007ff9`6579cb57 0f1f440000      nop     dword ptr [rax+rax]
+00007ff9`6579cb5c 33c9            xor     ecx,ecx
+00007ff9`6579cb5e 85c0            test    eax,eax
+00007ff9`6579cb60 0f88aa030000    js      KERNELBASE!CreateFileInternal+0x4ac (00007ff9`6579cf10)
+00007ff9`6579cb66 8d5101          lea     edx,[rcx+1]
+00007ff9`6579cb69 663955b8        cmp     word ptr [rbp-48h],dx
+00007ff9`6579cb6d 0f8658030000    jbe     KERNELBASE!CreateFileInternal+0x467 (00007ff9`6579cecb)
+00007ff9`6579cb73 0fb745b8        movzx   eax,word ptr [rbp-48h]
+00007ff9`6579cb77 48d1e8          shr     rax,1
+00007ff9`6579cb7a 895594          mov     dword ptr [rbp-6Ch],edx
+00007ff9`6579cb7d 6641837c45fe5c  cmp     word ptr [r13+rax*2-2],5Ch
+00007ff9`6579cb84 0f8541030000    jne     KERNELBASE!CreateFileInternal+0x467 (00007ff9`6579cecb)
+00007ff9`6579cb8a 894c2460        mov     dword ptr [rsp+60h],ecx
+00007ff9`6579cb8e 4c8d4dd8        lea     r9,[rbp-28h]
+00007ff9`6579cb92 498bcd          mov     rcx,r13
+00007ff9`6579cb95 488d55b8        lea     rdx,[rbp-48h]
+00007ff9`6579cb99 4533c0          xor     r8d,r8d
+00007ff9`6579cb9c 48ff15457f2500  call    qword ptr [KERNELBASE!_imp_RtlDosPathNameToRelativeNtPathName_U_WithStatus (00007ff9`659f4ae8)]
+00007ff9`6579cba3 0f1f440000      nop     dword ptr [rax+rax]
+00007ff9`6579cba8 4533d2          xor     r10d,r10d
+00007ff9`6579cbab 85c0            test    eax,eax
+00007ff9`6579cbad 0f8850030000    js      KERNELBASE!CreateFileInternal+0x49f (00007ff9`6579cf03)
+00007ff9`6579cbb3 488b45c0        mov     rax,qword ptr [rbp-40h]
+00007ff9`6579cbb7 48894588        mov     qword ptr [rbp-78h],rax
+00007ff9`6579cbbb 66443955d8      cmp     word ptr [rbp-28h],r10w
+00007ff9`6579cbc0 0f8522050000    jne     KERNELBASE!CreateFileInternal+0x684 (00007ff9`6579d0e8)
+00007ff9`6579cbc6 418bc2          mov     eax,r10d
+00007ff9`6579cbc9 488945e8        mov     qword ptr [rbp-18h],rax
+00007ff9`6579cbcd 48894500        mov     qword ptr [rbp],rax
+00007ff9`6579cbd1 8bd7            mov     edx,edi
+00007ff9`6579cbd3 c1ea06          shr     edx,6
+00007ff9`6579cbd6 b800080000      mov     eax,800h
+00007ff9`6579cbdb 23d0            and     edx,eax
+00007ff9`6579cbdd c745f830000000  mov     dword ptr [rbp-8],30h
+00007ff9`6579cbe4 448bc7          mov     r8d,edi
+00007ff9`6579cbe7 4c895518        mov     qword ptr [rbp+18h],r10
+00007ff9`6579cbeb 4181e000000001  and     r8d,1000000h
+00007ff9`6579cbf2 41bb01000000    mov     r11d,1
+00007ff9`6579cbf8 418bc0          mov     eax,r8d
+00007ff9`6579cbfb 448944247c      mov     dword ptr [rsp+7Ch],r8d
+00007ff9`6579cc00 f7d8            neg     eax
+00007ff9`6579cc02 488d45b8        lea     rax,[rbp-48h]
+00007ff9`6579cc06 1bc9            sbb     ecx,ecx
+00007ff9`6579cc08 48894508        mov     qword ptr [rbp+8],rax
+00007ff9`6579cc0c f7d1            not     ecx
+00007ff9`6579cc0e 83e140          and     ecx,40h
+00007ff9`6579cc11 0bca            or      ecx,edx
+00007ff9`6579cc13 894d10          mov     dword ptr [rbp+10h],ecx
+00007ff9`6579cc16 410fbae614      bt      r14d,14h
+00007ff9`6579cc1b 0f8246030000    jb      KERNELBASE!CreateFileInternal+0x503 (00007ff9`6579cf67)
+00007ff9`6579cc21 66c745300101    mov     word ptr [rbp+30h],101h
+00007ff9`6579cc27 c7452c02000000  mov     dword ptr [rbp+2Ch],2
+00007ff9`6579cc2e c745280c000000  mov     dword ptr [rbp+28h],0Ch
+00007ff9`6579cc35 488d4528        lea     rax,[rbp+28h]
+00007ff9`6579cc39 48894520        mov     qword ptr [rbp+20h],rax
+00007ff9`6579cc3d 4885db          test    rbx,rbx
+00007ff9`6579cc40 740d            je      KERNELBASE!CreateFileInternal+0x1eb (00007ff9`6579cc4f)
+00007ff9`6579cc42 488b4b10        mov     rcx,qword ptr [rbx+10h]
+00007ff9`6579cc46 4885c9          test    rcx,rcx
+00007ff9`6579cc49 0f85ef030000    jne     KERNELBASE!CreateFileInternal+0x5da (00007ff9`6579d03e)
+00007ff9`6579cc4f 4d8bf2          mov     r14,r10
+00007ff9`6579cc52 458bea          mov     r13d,r10d
+00007ff9`6579cc55 4885db          test    rbx,rbx
+00007ff9`6579cc58 7412            je      KERNELBASE!CreateFileInternal+0x208 (00007ff9`6579cc6c)
+00007ff9`6579cc5a 488b4b18        mov     rcx,qword ptr [rbx+18h]
+00007ff9`6579cc5e 488d41ff        lea     rax,[rcx-1]
+00007ff9`6579cc62 4883f8fd        cmp     rax,0FFFFFFFFFFFFFFFDh
+00007ff9`6579cc66 0f8627050000    jbe     KERNELBASE!CreateFileInternal+0x72f (00007ff9`6579d193)
+00007ff9`6579cc6c 8bc7            mov     eax,edi
+00007ff9`6579cc6e 8bd7            mov     edx,edi
+00007ff9`6579cc70 2500000010      and     eax,10000000h
+00007ff9`6579cc75 c1ea08          shr     edx,8
+00007ff9`6579cc78 81e200000800    and     edx,80000h
+00007ff9`6579cc7e 8bcf            mov     ecx,edi
+00007ff9`6579cc80 0bd0            or      edx,eax
+00007ff9`6579cc82 c1e91a          shr     ecx,1Ah
+00007ff9`6579cc85 c1ea0c          shr     edx,0Ch
+00007ff9`6579cc88 83e108          and     ecx,8
+00007ff9`6579cc8b 8bc7            mov     eax,edi
+00007ff9`6579cc8d 448bcf          mov     r9d,edi
+00007ff9`6579cc90 2500008000      and     eax,800000h
+00007ff9`6579cc95 4181e100000002  and     r9d,2000000h
+00007ff9`6579cc9c 0bd0            or      edx,eax
+00007ff9`6579cc9e 8bc7            mov     eax,edi
+00007ff9`6579cca0 2500000400      and     eax,40000h
+00007ff9`6579cca5 c1ea03          shr     edx,3
+00007ff9`6579cca8 0bd0            or      edx,eax
+00007ff9`6579ccaa 8bc7            mov     eax,edi
+00007ff9`6579ccac c1f81f          sar     eax,1Fh
+00007ff9`6579ccaf 83e002          and     eax,2
+00007ff9`6579ccb2 c1ea02          shr     edx,2
+00007ff9`6579ccb5 0bc8            or      ecx,eax
+00007ff9`6579ccb7 8bc7            mov     eax,edi
+00007ff9`6579ccb9 0bd1            or      edx,ecx
+00007ff9`6579ccbb c1e819          shr     eax,19h
+00007ff9`6579ccbe f7d0            not     eax
+00007ff9`6579ccc0 83e020          and     eax,20h
+00007ff9`6579ccc3 0bd0            or      edx,eax
+00007ff9`6579ccc5 418bc1          mov     eax,r9d
+00007ff9`6579ccc8 f7d8            neg     eax
+00007ff9`6579ccca 1bc9            sbb     ecx,ecx
+00007ff9`6579cccc 81e100400000    and     ecx,4000h
+00007ff9`6579ccd2 0bd1            or      edx,ecx
+00007ff9`6579ccd4 b900080000      mov     ecx,800h
+00007ff9`6579ccd9 0b542460        or      edx,dword ptr [rsp+60h]
+00007ff9`6579ccdd 89542460        mov     dword ptr [rsp+60h],edx
+00007ff9`6579cce1 65488b042530000000 mov   rax,qword ptr gs:[30h]
+00007ff9`6579ccea 668588ee170000  test    word ptr [rax+17EEh],cx
+00007ff9`6579ccf1 0f85db040000    jne     KERNELBASE!CreateFileInternal+0x76e (00007ff9`6579d1d2)
+00007ff9`6579ccf7 8b442460        mov     eax,dword ptr [rsp+60h]
+00007ff9`6579ccfb 8bcf            mov     ecx,edi
+00007ff9`6579ccfd 81e100000004    and     ecx,4000000h
+00007ff9`6579cd03 894c2478        mov     dword ptr [rsp+78h],ecx
+00007ff9`6579cd07 0f85f7020000    jne     KERNELBASE!CreateFileInternal+0x5a0 (00007ff9`6579d004)
+00007ff9`6579cd0d b900002000      mov     ecx,200000h
+00007ff9`6579cd12 85f9            test    ecx,edi
+00007ff9`6579cd14 0f853e020000    jne     KERNELBASE!CreateFileInternal+0x4f4 (00007ff9`6579cf58)
+00007ff9`6579cd1a 0fbae714        bt      edi,14h
+00007ff9`6579cd1e 0f82ce010000    jb      KERNELBASE!CreateFileInternal+0x48e (00007ff9`6579cef2)
+00007ff9`6579cd24 4585c9          test    r9d,r9d
+00007ff9`6579cd27 0f85ff010000    jne     KERNELBASE!CreateFileInternal+0x4c8 (00007ff9`6579cf2c)
+00007ff9`6579cd2d 8bc2            mov     eax,edx
+00007ff9`6579cd2f 83c840          or      eax,40h
+00007ff9`6579cd32 89442460        mov     dword ptr [rsp+60h],eax
+00007ff9`6579cd36 8b7c2464        mov     edi,dword ptr [rsp+64h]
+00007ff9`6579cd3a 83a5a800000002  and     dword ptr [rbp+0A8h],2
+00007ff9`6579cd41 0f852b030000    jne     KERNELBASE!CreateFileInternal+0x60e (00007ff9`6579d072)
+00007ff9`6579cd47 458bcb          mov     r9d,r11d
+00007ff9`6579cd4a 4c8d05dfd41600  lea     r8,[KERNELBASE!g_SbModuleTable_KernelBase (00007ff9`6590a230)]
+00007ff9`6579cd51 418bd3          mov     edx,r11d
+00007ff9`6579cd54 b9abababab      mov     ecx,0ABABABABh
+00007ff9`6579cd59 48ff15906a2500  call    qword ptr [KERNELBASE!_imp_SbSelectProcedure (00007ff9`659f37f0)]
+00007ff9`6579cd60 0f1f440000      nop     dword ptr [rax+rax]
+00007ff9`6579cd65 4885c0          test    rax,rax
+00007ff9`6579cd68 740a            je      KERNELBASE!CreateFileInternal+0x310 (00007ff9`6579cd74)
+00007ff9`6579cd6a 488d4c2460      lea     rcx,[rsp+60h]
+00007ff9`6579cd6f e89cc21600      call    KERNELBASE!guard_dispatch_icall$thunk$10345483385596137414 (00007ff9`65909010)
+00007ff9`6579cd74 e813300e00      call    KERNELBASE!Feature_Servicing_CD_PathRedirectionAPI_2503__private_IsEnabledDeviceUsageNoInline (00007ff9`6587fd8c)
+00007ff9`6579cd79 85c0            test    eax,eax
+00007ff9`6579cd7b 7409            je      KERNELBASE!CreateFileInternal+0x322 (00007ff9`6579cd86)
+00007ff9`6579cd7d 4584e4          test    r12b,r12b
+00007ff9`6579cd80 0f851a020000    jne     KERNELBASE!CreateFileInternal+0x53c (00007ff9`6579cfa0)
+00007ff9`6579cd86 8b4c2468        mov     ecx,dword ptr [rsp+68h]
+00007ff9`6579cd8a 4c8d4da0        lea     r9,[rbp-60h]
+00007ff9`6579cd8e 8b442460        mov     eax,dword ptr [rsp+60h]
+00007ff9`6579cd92 4c8d45f8        lea     r8,[rbp-8]
+00007ff9`6579cd96 44896c2450      mov     dword ptr [rsp+50h],r13d
+00007ff9`6579cd9b 81c980001000    or      ecx,100080h
+00007ff9`6579cda1 4c89742448      mov     qword ptr [rsp+48h],r14
+00007ff9`6579cda6 8bd1            mov     edx,ecx
+00007ff9`6579cda8 89442440        mov     dword ptr [rsp+40h],eax
+00007ff9`6579cdac 81e6a7ff5a00    and     esi,5AFFA7h
+00007ff9`6579cdb2 8b4590          mov     eax,dword ptr [rbp-70h]
+00007ff9`6579cdb5 897c2438        mov     dword ptr [rsp+38h],edi
+00007ff9`6579cdb9 89442430        mov     dword ptr [rsp+30h],eax
+00007ff9`6579cdbd 894c2468        mov     dword ptr [rsp+68h],ecx
+00007ff9`6579cdc1 488d4c2470      lea     rcx,[rsp+70h]
+00007ff9`6579cdc6 89742428        mov     dword ptr [rsp+28h],esi
+00007ff9`6579cdca 488364242000    and     qword ptr [rsp+20h],0
+00007ff9`6579cdd0 48ff15f16a2500  call    qword ptr [KERNELBASE!_imp_NtCreateFile (00007ff9`659f38c8)]
+00007ff9`6579cdd7 0f1f440000      nop     dword ptr [rax+rax]
+00007ff9`6579cddc 8bd8            mov     ebx,eax
+00007ff9`6579cdde 3d220000c0      cmp     eax,0C0000022h
+00007ff9`6579cde3 0f8411030000    je      KERNELBASE!CreateFileInternal+0x696 (00007ff9`6579d0fa)
+00007ff9`6579cde9 4533ed          xor     r13d,r13d
+00007ff9`6579cdec e89b2f0e00      call    KERNELBASE!Feature_Servicing_CD_PathRedirectionAPI_2503__private_IsEnabledDeviceUsageNoInline (00007ff9`6587fd8c)
+00007ff9`6579cdf1 85c0            test    eax,eax
+00007ff9`6579cdf3 0f8441141600    je      KERNELBASE!CreateFileInternal+0x1617d6 (00007ff9`658fe23a)
+00007ff9`6579cdf9 85db            test    ebx,ebx
+00007ff9`6579cdfb 0f881c010000    js      KERNELBASE!CreateFileInternal+0x4b9 (00007ff9`6579cf1d)
+00007ff9`6579ce01 be01000000      mov     esi,1
+00007ff9`6579ce06 4584e4          test    r12b,r12b
+00007ff9`6579ce09 0f85e1030000    jne     KERNELBASE!CreateFileInternal+0x78c (00007ff9`6579d1f0)
+00007ff9`6579ce0f 488b7d88        mov     rdi,qword ptr [rbp-78h]
+00007ff9`6579ce13 4183ff05        cmp     r15d,5
+00007ff9`6579ce17 0f8441151600    je      KERNELBASE!CreateFileInternal+0x1618fa (00007ff9`658fe35e)
+00007ff9`6579ce1d e86a2f0e00      call    KERNELBASE!Feature_Servicing_CD_PathRedirectionAPI_2503__private_IsEnabledDeviceUsageNoInline (00007ff9`6587fd8c)
+00007ff9`6579ce22 85c0            test    eax,eax
+00007ff9`6579ce24 7422            je      KERNELBASE!CreateFileInternal+0x3e4 (00007ff9`6579ce48)
+00007ff9`6579ce26 4183ff02        cmp     r15d,2
+00007ff9`6579ce2a 0f8482020000    je      KERNELBASE!CreateFileInternal+0x64e (00007ff9`6579d0b2)
+00007ff9`6579ce30 4183ff04        cmp     r15d,4
+00007ff9`6579ce34 0f8494020000    je      KERNELBASE!CreateFileInternal+0x66a (00007ff9`6579d0ce)
+00007ff9`6579ce3a 33c9            xor     ecx,ecx
+00007ff9`6579ce3c 48ff158d6a2500  call    qword ptr [KERNELBASE!_imp_RtlSetLastWin32Error (00007ff9`659f38d0)]
+00007ff9`6579ce43 0f1f440000      nop     dword ptr [rax+rax]
+00007ff9`6579ce48 e83f2f0e00      call    KERNELBASE!Feature_Servicing_CD_PathRedirectionAPI_2503__private_IsEnabledDeviceUsageNoInline (00007ff9`6587fd8c)
+00007ff9`6579ce4d 85c0            test    eax,eax
+00007ff9`6579ce4f 744d            je      KERNELBASE!CreateFileInternal+0x43a (00007ff9`6579ce9e)
+00007ff9`6579ce51 488b4dd0        mov     rcx,qword ptr [rbp-30h]
+00007ff9`6579ce55 4883f9ff        cmp     rcx,0FFFFFFFFFFFFFFFFh
+00007ff9`6579ce59 0f85b0030000    jne     KERNELBASE!CreateFileInternal+0x7ab (00007ff9`6579d20f)
+00007ff9`6579ce5f 488d4dd8        lea     rcx,[rbp-28h]
+00007ff9`6579ce63 48ff154e692500  call    qword ptr [KERNELBASE!_imp_RtlReleaseRelativeName (00007ff9`659f37b8)]
+00007ff9`6579ce6a 0f1f440000      nop     dword ptr [rax+rax]
+00007ff9`6579ce6f 65488b0c2560000000 mov   rcx,qword ptr gs:[60h]
+00007ff9`6579ce78 4c8bc7          mov     r8,rdi
+00007ff9`6579ce7b 33d2            xor     edx,edx
+00007ff9`6579ce7d 488b4930        mov     rcx,qword ptr [rcx+30h]
+00007ff9`6579ce81 48ff15b8732500  call    qword ptr [KERNELBASE!_imp_RtlFreeHeap (00007ff9`659f4240)]
+00007ff9`6579ce88 0f1f440000      nop     dword ptr [rax+rax]
+00007ff9`6579ce8d 4d85f6          test    r14,r14
+00007ff9`6579ce90 0f858a030000    jne     KERNELBASE!CreateFileInternal+0x7bc (00007ff9`6579d220)
+00007ff9`6579ce96 85db            test    ebx,ebx
+00007ff9`6579ce98 0f882e010000    js      KERNELBASE!CreateFileInternal+0x568 (00007ff9`6579cfcc)
+00007ff9`6579ce9e 488b442470      mov     rax,qword ptr [rsp+70h]
+00007ff9`6579cea3 488b4d38        mov     rcx,qword ptr [rbp+38h]
+00007ff9`6579cea7 4833cc          xor     rcx,rsp
+00007ff9`6579ceaa e861991500      call    KERNELBASE!_security_check_cookie (00007ff9`658f6810)
+00007ff9`6579ceaf 488b9c2498010000 mov     rbx,qword ptr [rsp+198h]
+00007ff9`6579ceb7 4881c440010000  add     rsp,140h
+00007ff9`6579cebe 415f            pop     r15
+00007ff9`6579cec0 415e            pop     r14
+00007ff9`6579cec2 415d            pop     r13
+00007ff9`6579cec4 415c            pop     r12
+00007ff9`6579cec6 5f              pop     rdi
+00007ff9`6579cec7 5e              pop     rsi
+00007ff9`6579cec8 5d              pop     rbp
+00007ff9`6579cec9 c3              ret
+00007ff9`6579ceca cc              int     3
+00007ff9`6579cecb 894d94          mov     dword ptr [rbp-6Ch],ecx
+00007ff9`6579cece e9b7fcffff      jmp     KERNELBASE!CreateFileInternal+0x126 (00007ff9`6579cb8a)
+00007ff9`6579ced3 83e801          sub     eax,1
+00007ff9`6579ced6 0f8455010000    je      KERNELBASE!CreateFileInternal+0x5cd (00007ff9`6579d031)
+00007ff9`6579cedc 83e801          sub     eax,1
+00007ff9`6579cedf 0f8536010000    jne     KERNELBASE!CreateFileInternal+0x5b7 (00007ff9`6579d01b)
+00007ff9`6579cee5 c744246401000000 mov     dword ptr [rsp+64h],1
+00007ff9`6579ceed e953fcffff      jmp     KERNELBASE!CreateFileInternal+0xe1 (00007ff9`6579cb45)
+00007ff9`6579cef2 8bc2            mov     eax,edx
+00007ff9`6579cef4 0fbae816        bts     eax,16h
+00007ff9`6579cef8 89442460        mov     dword ptr [rsp+60h],eax
+00007ff9`6579cefc 8bd0            mov     edx,eax
+00007ff9`6579cefe e921feffff      jmp     KERNELBASE!CreateFileInternal+0x2c0 (00007ff9`6579cd24)
+00007ff9`6579cf03 bb170000c0      mov     ebx,0C0000017h
+00007ff9`6579cf08 3bc3            cmp     eax,ebx
+00007ff9`6579cf0a 0f8561020000    jne     KERNELBASE!CreateFileInternal+0x70d (00007ff9`6579d171)
+00007ff9`6579cf10 8bc8            mov     ecx,eax
+00007ff9`6579cf12 e8f9caffff      call    KERNELBASE!BaseSetLastNTError (00007ff9`65799a10)
+00007ff9`6579cf17 4883c8ff        or      rax,0FFFFFFFFFFFFFFFFh
+00007ff9`6579cf1b eb86            jmp     KERNELBASE!CreateFileInternal+0x43f (00007ff9`6579cea3)
+00007ff9`6579cf1d 48834c2470ff    or      qword ptr [rsp+70h],0FFFFFFFFFFFFFFFFh
+00007ff9`6579cf23 488b7d88        mov     rdi,qword ptr [rbp-78h]
+00007ff9`6579cf27 e91cffffff      jmp     KERNELBASE!CreateFileInternal+0x3e4 (00007ff9`6579ce48)
+00007ff9`6579cf2c 40f6c610        test    sil,10h
+00007ff9`6579cf30 0f8400feffff    je      KERNELBASE!CreateFileInternal+0x2d2 (00007ff9`6579cd36)
+00007ff9`6579cf36 8b7c2464        mov     edi,dword ptr [rsp+64h]
+00007ff9`6579cf3a 4585c0          test    r8d,r8d
+00007ff9`6579cf3d 0f84f7fdffff    je      KERNELBASE!CreateFileInternal+0x2d6 (00007ff9`6579cd3a)
+00007ff9`6579cf43 83ff02          cmp     edi,2
+00007ff9`6579cf46 0f85eefdffff    jne     KERNELBASE!CreateFileInternal+0x2d6 (00007ff9`6579cd3a)
+00007ff9`6579cf4c 410bc3          or      eax,r11d
+00007ff9`6579cf4f 89442460        mov     dword ptr [rsp+60h],eax
+00007ff9`6579cf53 e9e2fdffff      jmp     KERNELBASE!CreateFileInternal+0x2d6 (00007ff9`6579cd3a)
+00007ff9`6579cf58 8bc2            mov     eax,edx
+00007ff9`6579cf5a 0bc1            or      eax,ecx
+00007ff9`6579cf5c 89442460        mov     dword ptr [rsp+60h],eax
+00007ff9`6579cf60 8bd0            mov     edx,eax
+00007ff9`6579cf62 e9b3fdffff      jmp     KERNELBASE!CreateFileInternal+0x2b6 (00007ff9`6579cd1a)
+00007ff9`6579cf67 4181e600000f00  and     r14d,0F0000h
+00007ff9`6579cf6e 410fbae612      bt      r14d,12h
+00007ff9`6579cf73 418bce          mov     ecx,r14d
+00007ff9`6579cf76 0f924530        setb    byte ptr [rbp+30h]
+00007ff9`6579cf7a 0fbaf112        btr     ecx,12h
+00007ff9`6579cf7e 410fbae612      bt      r14d,12h
+00007ff9`6579cf83 410f43ce        cmovae  ecx,r14d
+00007ff9`6579cf87 0fbae113        bt      ecx,13h
+00007ff9`6579cf8b 0f82f5010000    jb      KERNELBASE!CreateFileInternal+0x722 (00007ff9`6579d186)
+00007ff9`6579cf91 44885531        mov     byte ptr [rbp+31h],r10b
+00007ff9`6579cf95 c1e910          shr     ecx,10h
+00007ff9`6579cf98 894d2c          mov     dword ptr [rbp+2Ch],ecx
+00007ff9`6579cf9b e98efcffff      jmp     KERNELBASE!CreateFileInternal+0x1ca (00007ff9`6579cc2e)
+00007ff9`6579cfa0 418d47ff        lea     eax,[r15-1]
+00007ff9`6579cfa4 83f801          cmp     eax,1
